@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "project": "Sillbeam Core Playground",
+  "slug": "sillbeam-core-playground",
+  "hostBase": "sillbeam-core-playground",
+  "identity": {
+    "id": "roof-382cb3435dd097bfa57a686c",
+    "dataNamespace": "d_382cb3435dd097bfa57a686c"
+  },
+  "createdWith": "0.1.0",
+  "runtime": {
+    "php": {
+      "version": "8.4"
+    }
+  },
+  "stack": {
+    "backend": {
+      "type": "blank",
+      "dir": ".",
+      "webroot": "public"
+    },
+    "frontend": {
+      "type": "none"
+    }
+  },
+  "services": {
+    "mailpit": false,
+    "phpmyadmin": false,
+    "elasticsearch": false,
+    "mercure": false,
+    "redis": false
+  },
+  "routing": {
+    "entries": [
+      {
+        "id": "backend",
+        "target": "backend",
+        "host": "sillbeam-core-playground.localhost",
+        "path": "/"
+      }
+    ]
+  },
+  "network": {
+    "lan": false,
+    "lanTools": false,
+    "interface": null
+  },
+  "database": {
+    "mode": "none",
+    "system": "none"
+  }
+}

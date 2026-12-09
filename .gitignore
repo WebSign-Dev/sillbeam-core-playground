@@ -1,0 +1,10 @@
+.roof/runtime/
+.roof/state/
+.roof/backups/
+.DS_Store
+node_modules/
+/.idea/
+/vendor/
+/var/
+/.env.local
+/config/reference.php
