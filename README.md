@@ -94,3 +94,7 @@ Each demo shows the **Undeclared module access** finding, the edit to `BillingMo
 - [Roof CLI private repository](https://github.com/WebSign-Dev/roof-cli)
 
 The exercise was verified on Linux with PHP 8.4 in Roof, the local Core CLI, VS Code 1.148.0, and PhpStorm 2026.3.0.1. The PhpStorm demo uses Sillbeam plugin 0.1.1.
+
+## License
+
+This project is distributed under the [MIT License](LICENSE).

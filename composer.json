@@ -2,6 +2,7 @@
     "name": "websign-dev/sillbeam-core-playground",
     "description": "A Symfony playground for Sillbeam Core module diagnostics.",
     "type": "project",
+    "license": "MIT",
     "require": {
         "php": ">=8.4.1 <9",
         "symfony/framework-bundle": "8.1.*",
