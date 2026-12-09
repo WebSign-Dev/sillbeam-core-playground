@@ -4,7 +4,7 @@ In dieser Symfony-App verwendet **Billing** die Bestelldaten aus **Orders**. Im 
 
 [![VS Code zeigt die fehlende Modulabhängigkeit](docs/media/diagnosis-preview.png)](docs/media/sillbeam-ide-demo.mp4)
 
-[IDE-Demo ansehen · MP4 · 15 Sekunden · ohne Ton](docs/media/sillbeam-ide-demo.mp4)
+[IDE-Demo ansehen · MP4 · 19,63 Sekunden · ohne Ton](docs/media/sillbeam-ide-demo.mp4)
 
 ## Schnellstart
 
