@@ -40,7 +40,7 @@ Der letzte Befehl meldet **einen erwarteten Fehler** und endet mit Exitcode `1`.
 
 ## Ergebnis am HTTP-Endpunkt prüfen
 
-Wiederhole den Architekturcheck im Roof-Backend. Er endet jetzt mit Exitcode `0`. Öffne anschließend die von `roof access backend` gemeldete URL mit dem Pfad `/invoice`. Mit der Standardkonfiguration lautet sie `https://sillbeam-core-playground.localhost/invoice`. Die Route antwortet mit HTTP `200` und den folgenden Rechnungsdaten.
+Wiederhole den Architekturcheck im Roof-Backend. Er endet jetzt mit Exitcode `0`. Öffne anschließend die von `roof access` gemeldete URL mit dem Pfad `/invoice`. Mit der Standardkonfiguration lautet sie `https://sillbeam-core-playground.localhost/invoice`. Die Route antwortet mit HTTP `200` und den folgenden Rechnungsdaten.
 
 ```json
 {"orderNumber":"ORD-1042","totalCents":4900,"currency":"EUR"}
