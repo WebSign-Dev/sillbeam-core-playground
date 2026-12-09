@@ -1,14 +1,20 @@
-# Sillbeam Core Playground
+<p align="center">
+  <img src="docs/assets/sillbeam-logo.png" width="96" height="96" alt="Sillbeam logo">
+</p>
 
-In dieser Symfony-App verwendet **Billing** die Bestelldaten aus **Orders**. Im Ausgangszustand fehlt die Abhängigkeit im Billing-Moduldeskriptor. Sillbeam Core meldet den Fundort und schlägt eine Korrektur vor. Nach der Änderung stellt Symfony unter `GET /invoice` eine Beispielrechnung bereit.
+<h1 align="center">Sillbeam Core Playground</h1>
 
-[Zu den drei Demos](#demos)
+This small Symfony app shows how Sillbeam Core detects an undeclared module dependency. **Billing** uses order data from **Orders**. Its module descriptor initially omits that dependency. Follow the finding to the source, declare the dependency, and run the check again. After the fix, `GET /invoice` returns a sample invoice.
 
-## Schnellstart
+[Quick start](#quick-start) · [Demos](#demos)
 
-Das Projekt verwendet **Sillbeam Core 0.4.0**, **Symfony FrameworkBundle 8.1** und **PHP ab 8.4.1**. Für den lokalen Stack brauchst du Roof 0.1.0 mit funktionierendem Docker und Docker Compose. Für die Installation aus dem [privaten Roof-Repository](https://github.com/WebSign-Dev/roof-cli) brauchst du GitHub-Zugriff darauf. Composer und PHP stehen im Roof-Backend bereit. Die App benötigt keine Datenbank.
+<a name="schnellstart"></a>
 
-Initialisiere das Roof-Profil einmal pro Checkout im Projektverzeichnis. Falls der Name bereits in Roof vergeben ist, verwende für `playground_slug` einen freien Namen. Daraus leitet Roof auch die lokale Adresse ab.
+## Quick start
+
+The playground uses **Sillbeam Core 0.4.0**, **Symfony FrameworkBundle 8.1**, and **PHP 8.4.1 or later**. To run the local stack, you need Roof 0.1.0, Docker, and Docker Compose. Installing Roof from its [private source repository](https://github.com/WebSign-Dev/roof-cli) requires GitHub access. The Roof backend provides PHP and Composer. The app requires no database.
+
+Initialize the Roof profile once per checkout. If the default slug is already in use, choose a free value for `playground_slug`. Roof uses that value to derive the local address.
 
 ```sh
 playground_slug=sillbeam-core-playground
@@ -21,68 +27,68 @@ roof run backend -- composer install --no-interaction
 roof run backend -- php bin/console sillbeam:architecture --locale=en
 ```
 
-Der letzte Befehl meldet **einen erwarteten Fehler** und endet mit Exitcode `1`. Die Diagnose **Undeclared module access** zeigt `Billing → Orders` und verweist auf [InvoiceController.php](src/Module/Billing/Controller/InvoiceController.php), wo Billing ein `Order`-Objekt erzeugt.
+The last command reports one expected finding and exits with status `1`. **Undeclared module access** identifies `Billing → Orders` and points to [InvoiceController.php](src/Module/Billing/Controller/InvoiceController.php), where Billing creates an `Order` object.
 
-### CLI-Diagnose mit lokalem PHP
+### Run the CLI check with local PHP
 
-Für den Ablauf aus dem CLI-Video brauchst du PHP ab 8.4.1 mit Iconv, JSON, Tokenizer und XML sowie Composer mit Runtime API ab 2.2. Führe die Befehle im Checkout aus.
+To follow the CLI demo, use PHP 8.4.1 or later with Iconv, JSON, Tokenizer, and XML, and Composer with runtime API 2.2 or later. Run these commands from the checkout.
 
 ```sh
 composer install --no-interaction
 php bin/console sillbeam:architecture --locale=en
 ```
 
-Wiederhole den zweiten Befehl nach der folgenden Korrektur. Er meldet **Architecture valid** und endet mit Exitcode `0`.
+Run the second command again after applying the fix below. It reports **Architecture valid** and exits with status `0`.
 
-## Modulabhängigkeit korrigieren
+## Declare the module dependency
 
-Öffne [src/Module/Billing/BillingModule.php](src/Module/Billing/BillingModule.php). Der Import von `OrdersModule` ist für die Übung vorbereitet. Ersetze die Attributzeile und speichere.
+Open [BillingModule.php](src/Module/Billing/BillingModule.php). The file already imports `OrdersModule`. Update the attribute and save the file.
 
 ```diff
 -#[SillbeamModule]
 +#[SillbeamModule(dependencies: [OrdersModule::class])]
 ```
 
-## In VS Code prüfen
+## Check in VS Code
 
-1. Installiere [Sillbeam for VS Code](https://marketplace.visualstudio.com/items?itemName=WebSign-Dev.sillbeam-for-vs-code) (Version 0.1.0, VS Code ab 1.144 innerhalb der 1.x-Reihe). Für diesen lokalen IDE-Ablauf muss PHP ab 8.4.1 mit den Erweiterungen Iconv, JSON, Tokenizer und XML auch für den Extension Host verfügbar sein. Prüfe `php -v` und setze bei Bedarf `sillbeam.phpExecutable` auf den Pfad zur PHP-Datei. Der Extension Host verwendet den bei der Composer-Installation erzeugten Ordner `vendor/` im selben Checkout.
-2. Öffne den Projektordner und bestätige das Vertrauen für diesen Workspace. Öffne **Sillbeam** in der Aktivitätsleiste und wähle **Run Check**. Falls die Schaltfläche außerhalb des sichtbaren Bereichs liegt, verwende **Sillbeam: Run Check** in der Befehlspalette.
-3. Speichere die oben gezeigte Modulabhängigkeit und wähle erneut **Run Check**. In der englischen Oberfläche erscheinen **Architecture valid** und **0 Findings**. Mit den Standardeinstellungen startet die Erweiterung beim Speichern auch selbst einen Check.
+1. Install [Sillbeam for VS Code](https://marketplace.visualstudio.com/items?itemName=WebSign-Dev.sillbeam-for-vs-code) 0.1.0 in VS Code 1.144 or later in the 1.x series. The extension host needs access to a compatible local PHP executable with the extensions listed for the CLI and to the `vendor/` directory in this checkout. Check `php -v` and set `sillbeam.phpExecutable` if you need to specify a PHP path.
+2. Open and trust the checkout. Select **Sillbeam** in the activity bar and choose **Run Check**. You can also run **Sillbeam: Run Check** from the Command Palette.
+3. Save the module dependency shown above and run the check again. Sillbeam reports **Architecture valid** and **0 Findings**. By default, saving also triggers a check.
 
-## In PhpStorm prüfen und korrigieren
+## Check in PhpStorm
 
-Öffne den Checkout mit dem installierten Sillbeam-Plugin für PhpStorm. Wähle einen lokalen PHP-Interpreter ab 8.4.1 oder setze den PHP-Pfad unter **Settings → Sillbeam**. Öffne das Toolfenster **Sillbeam** und führe **Check** aus. Unter **Possible resolution** führt der Link zu `BillingModule.php`. Speichere die oben gezeigte Änderung und prüfe erneut. Sillbeam meldet **Architecture valid** und **0 findings**.
+Open the checkout with the Sillbeam plugin installed. Select a local PHP interpreter running PHP 8.4.1 or later, or set the PHP executable under **Settings → Sillbeam**. Open the **Sillbeam** tool window and select **Check**. The link under **Possible resolution** opens `BillingModule.php`. Save the dependency and run the check again. Sillbeam reports **Architecture valid** and **0 findings**.
 
-## Ergebnis am HTTP-Endpunkt prüfen
+## Verify the HTTP endpoint
 
-Wiederhole den Architekturcheck im Roof-Backend. Er endet jetzt mit Exitcode `0`. Öffne anschließend die von `roof access` gemeldete URL mit dem Pfad `/invoice`. Mit der Standardkonfiguration lautet sie `https://sillbeam-core-playground.localhost/invoice`. Die Route antwortet mit HTTP `200` und den folgenden Rechnungsdaten.
+Run the architecture check in the Roof backend again and confirm that it exits with status `0`. Use the URL printed by `roof access` and open `/invoice`. With the default slug, the endpoint is `https://sillbeam-core-playground.localhost/invoice`. It returns HTTP `200` with the following invoice data.
 
 ```json
 {"orderNumber":"ORD-1042","totalCents":4900,"currency":"EUR"}
 ```
 
-Für einen neuen Durchlauf ändere die Attributzeile zurück zu `#[SillbeamModule]`. Den lokalen Stack stoppst du mit `roof down`.
+To repeat the exercise, restore `#[SillbeamModule]` in `BillingModule.php`. Use `roof down` to stop the local stack.
 
 ## Demos
 
-Alle drei Demos zeigen den Befund **Undeclared module access**, die Korrektur in `BillingModule.php` und die anschließende Prüfung ohne Befunde.
+Each demo shows the **Undeclared module access** finding, the edit to `BillingModule.php`, and the follow-up check with zero findings.
 
 ### [Sillbeam Core CLI](https://github.com/WebSign-Dev/sillbeam-core)
 
-![Sillbeam Core meldet im Terminal die fehlende Abhängigkeit von Billing zu Orders. Nach der Änderung in Nano bestätigt ein zweiter Check die gültige Architektur.](docs/media/sillbeam-cli-demo.gif)
+![Sillbeam Core reports the missing Billing-to-Orders dependency in the terminal. After the edit in Nano, the second check reports a valid architecture.](docs/media/sillbeam-cli-demo.gif)
 
 ### [VS Code](https://github.com/WebSign-Dev/sillbeam-vscode)
 
-![Die Sillbeam-Erweiterung in VS Code zeigt den Billing-Befund und nach der Korrektur im Editor null Befunde.](docs/media/sillbeam-ide-demo.gif)
+![The Sillbeam extension in VS Code shows the missing dependency, the edit in the editor, and a follow-up check with zero findings.](docs/media/sillbeam-ide-demo.gif)
 
 ### [PhpStorm](https://github.com/WebSign-Dev/sillbeam-phpstorm)
 
-![Das Sillbeam-Toolfenster in PhpStorm zeigt den Billing-Befund, den Lösungsvorschlag und nach der Korrektur null Befunde.](docs/media/sillbeam-phpstorm-demo.gif)
+![The Sillbeam tool window in PhpStorm shows the finding and suggested fix, then reports zero findings after the module descriptor is updated.](docs/media/sillbeam-phpstorm-demo.gif)
 
-## Referenz
+## Reference
 
-- [Sillbeam Core 0.4.0 und Core Data Live v1](https://github.com/WebSign-Dev/sillbeam-core/releases/tag/v0.4.0)
+- [Sillbeam Core 0.4.0 and Core Data Live v1](https://github.com/WebSign-Dev/sillbeam-core/releases/tag/v0.4.0)
 - [Sillbeam for VS Code](https://github.com/WebSign-Dev/sillbeam-vscode)
-- [Roof-CLI · privates Repository](https://github.com/WebSign-Dev/roof-cli)
+- [Roof CLI private repository](https://github.com/WebSign-Dev/roof-cli)
 
-Das Beispiel wurde unter Linux im Roof-Backend mit PHP 8.4 sowie lokal mit der Core CLI, VS Code 1.148.0 und PhpStorm 2026.3.0.1 geprüft. Die PhpStorm-Aufnahme nutzt das installierte Sillbeam-Plugin 0.1.1.
+The exercise was verified on Linux with PHP 8.4 in Roof, the local Core CLI, VS Code 1.148.0, and PhpStorm 2026.3.0.1. The PhpStorm demo uses Sillbeam plugin 0.1.1.
