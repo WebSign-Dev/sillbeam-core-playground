@@ -2,9 +2,15 @@
 
 In dieser Symfony-App verwendet **Billing** die Bestelldaten aus **Orders**. Im Ausgangszustand fehlt die Abhängigkeit im Billing-Moduldeskriptor. Sillbeam Core meldet den Fundort und schlägt eine Korrektur vor. Nach der Änderung stellt Symfony unter `GET /invoice` eine Beispielrechnung bereit.
 
+## Demos
+
 [![VS Code zeigt die fehlende Modulabhängigkeit](docs/media/diagnosis-preview.png)](docs/media/sillbeam-ide-demo.mp4)
 
-[IDE-Demo ansehen · MP4 · 19,63 Sekunden · ohne Ton](docs/media/sillbeam-ide-demo.mp4)
+Alle drei Videos zeigen dieselbe Moduldiagnose und die Korrektur in `BillingModule.php`. Die MP4-Dateien sind stumm.
+
+- [Sillbeam Core CLI](docs/media/sillbeam-cli-demo.mp4) · 18,63 Sekunden
+- [VS Code](docs/media/sillbeam-ide-demo.mp4) · 19,63 Sekunden
+- [PhpStorm](docs/media/sillbeam-phpstorm-demo.mp4) · 19,03 Sekunden
 
 ## Schnellstart
 
@@ -38,6 +44,10 @@ Der letzte Befehl meldet **einen erwarteten Fehler** und endet mit Exitcode `1`.
 
 4. Wähle erneut **Run Check**. In der englischen Oberfläche erscheinen **Architecture valid** und **0 Findings**. Mit den Standardeinstellungen startet die Erweiterung beim Speichern auch selbst einen Check.
 
+## In PhpStorm prüfen und korrigieren
+
+Öffne den Checkout mit dem installierten Sillbeam-Plugin für PhpStorm. Wähle einen lokalen PHP-Interpreter ab 8.4.1 oder setze den PHP-Pfad unter **Settings → Sillbeam**. Öffne das Toolfenster **Sillbeam** und führe **Check** aus. Unter **Possible resolution** führt der Link zu `BillingModule.php`. Speichere die oben gezeigte Änderung und prüfe erneut. Sillbeam meldet **Architecture valid** und **0 findings**.
+
 ## Ergebnis am HTTP-Endpunkt prüfen
 
 Wiederhole den Architekturcheck im Roof-Backend. Er endet jetzt mit Exitcode `0`. Öffne anschließend die von `roof access` gemeldete URL mit dem Pfad `/invoice`. Mit der Standardkonfiguration lautet sie `https://sillbeam-core-playground.localhost/invoice`. Die Route antwortet mit HTTP `200` und den folgenden Rechnungsdaten.
@@ -54,4 +64,4 @@ Für einen neuen Durchlauf ändere die Attributzeile zurück zu `#[SillbeamModul
 - [Sillbeam for VS Code](https://github.com/WebSign-Dev/sillbeam-vscode)
 - [Roof-CLI](https://github.com/WebSign-Dev/roof-cli)
 
-Das Beispiel wurde unter Linux mit Roof-PHP 8.4 und lokalem VS Code geprüft.
+Das Beispiel wurde unter Linux im Roof-Backend mit PHP 8.4 sowie lokal mit der Core CLI, VS Code 1.148.0 und PhpStorm 2026.3.0.1 geprüft. Die PhpStorm-Aufnahme nutzt das installierte Sillbeam-Plugin 0.1.1.
