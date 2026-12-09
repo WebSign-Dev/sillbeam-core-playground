@@ -12,33 +12,16 @@ This small Symfony app shows how Sillbeam Core detects an undeclared module depe
 
 ## Quick start
 
-The playground uses **Sillbeam Core 0.4.0**, **Symfony FrameworkBundle 8.1**, and **PHP 8.4.1 or later**. To run the local stack, you need Roof 0.1.0, Docker, and Docker Compose. Installing Roof from its [private source repository](https://github.com/WebSign-Dev/roof-cli) requires GitHub access. The Roof backend provides PHP and Composer. The app requires no database.
-
-Initialize the Roof profile once per checkout. If the default slug is already in use, choose a free value for `playground_slug`. Roof uses that value to derive the local address.
-
-```sh
-playground_slug=sillbeam-core-playground
-roof init --force --project 'Sillbeam Core Playground' \
-  --slug "$playground_slug" --host "$playground_slug" \
-  --backend custom --backend-dir . --backend-webroot public \
-  --frontend none --database none --php 8.4 --disable mailpit
-roof up
-roof run backend -- composer install --no-interaction
-roof run backend -- php bin/console sillbeam:architecture --locale=en
-```
-
-The last command reports one expected finding and exits with status `1`. **Undeclared module access** identifies `Billing → Orders` and points to [InvoiceController.php](src/Module/Billing/Controller/InvoiceController.php), where Billing creates an `Order` object.
-
-### Run the CLI check with local PHP
-
-To follow the CLI demo, use PHP 8.4.1 or later with Iconv, JSON, Tokenizer, and XML, and Composer with runtime API 2.2 or later. Run these commands from the checkout.
+The playground uses **Sillbeam Core 0.4.0** and **Symfony FrameworkBundle 8.1**. Run the CLI demo with **PHP 8.4.1 or later** and the Iconv, JSON, Tokenizer, and XML extensions. Use Composer with runtime API 2.2 or later. Run these commands from the checkout.
 
 ```sh
 composer install --no-interaction
 php bin/console sillbeam:architecture --locale=en
 ```
 
-Run the second command again after applying the fix below. It reports **Architecture valid** and exits with status `0`.
+The last command reports one expected finding and exits with status `1`. **Undeclared module access** identifies `Billing → Orders` and points to [InvoiceController.php](src/Module/Billing/Controller/InvoiceController.php), where Billing creates an `Order` object.
+
+After [declaring the dependency](#declare-the-module-dependency), run the check again. It reports **Architecture valid** and exits with status `0`. To run the HTTP example, see [Optional Roof setup](#optional-roof-setup).
 
 ## Declare the module dependency
 
@@ -59,7 +42,26 @@ Open [BillingModule.php](src/Module/Billing/BillingModule.php). The file already
 
 Open the checkout with the Sillbeam plugin installed. Select a local PHP interpreter running PHP 8.4.1 or later, or set the PHP executable under **Settings → Sillbeam**. Open the **Sillbeam** tool window and select **Check**. The link under **Possible resolution** opens `BillingModule.php`. Save the dependency and run the check again. Sillbeam reports **Architecture valid** and **0 findings**.
 
-## Verify the HTTP endpoint
+## Optional Roof setup
+
+To run the HTTP example, use Roof 0.1.0, Docker, and Docker Compose. Installing Roof from its [private source repository](https://github.com/WebSign-Dev/roof-cli) requires GitHub access. The Roof backend provides PHP and Composer. The app requires no database.
+
+Initialize the Roof profile once per checkout. If the default slug is already in use, choose a free value for `playground_slug`. Roof uses that value to derive the local address.
+
+```sh
+playground_slug=sillbeam-core-playground
+roof init --force --project 'Sillbeam Core Playground' \
+  --slug "$playground_slug" --host "$playground_slug" \
+  --backend custom --backend-dir . --backend-webroot public \
+  --frontend none --database none --php 8.4 --disable mailpit
+roof up
+roof run backend -- composer install --no-interaction
+roof run backend -- php bin/console sillbeam:architecture --locale=en
+```
+
+The check exits with status `1` before the dependency is declared and status `0` after the fix.
+
+### Verify the HTTP endpoint
 
 Run the architecture check in the Roof backend again and confirm that it exits with status `0`. Use the URL printed by `roof access` and open `/invoice`. With the default slug, the endpoint is `https://sillbeam-core-playground.localhost/invoice`. It returns HTTP `200` with the following invoice data.
 
