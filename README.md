@@ -18,7 +18,6 @@ roof init --force --project 'Sillbeam Core Playground' \
   --slug "$playground_slug" --host "$playground_slug" \
   --backend custom --backend-dir . --backend-webroot public \
   --frontend none --database none --php 8.4 --disable mailpit
-roof doctor
 roof up
 roof run backend -- composer install --no-interaction
 roof run backend -- php bin/console sillbeam:architecture --locale=en
