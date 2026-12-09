@@ -14,7 +14,7 @@ Alle drei Videos zeigen dieselbe Moduldiagnose und die Korrektur in `BillingModu
 
 ## Schnellstart
 
-Das Projekt verwendet **Sillbeam Core 0.4.0**, **Symfony FrameworkBundle 8.1** und **PHP ab 8.4.1**. Für den lokalen Stack brauchst du [Roof 0.1.0](https://github.com/WebSign-Dev/roof-cli) mit funktionierendem Docker und Docker Compose. Composer und PHP stehen im Roof-Backend bereit. Die App benötigt keine Datenbank.
+Das Projekt verwendet **Sillbeam Core 0.4.0**, **Symfony FrameworkBundle 8.1** und **PHP ab 8.4.1**. Für den lokalen Stack brauchst du Roof 0.1.0 mit funktionierendem Docker und Docker Compose. Für die Installation aus dem [privaten Roof-Repository](https://github.com/WebSign-Dev/roof-cli) brauchst du GitHub-Zugriff darauf. Composer und PHP stehen im Roof-Backend bereit. Die App benötigt keine Datenbank.
 
 Initialisiere das Roof-Profil einmal pro Checkout im Projektverzeichnis. Falls der Name bereits in Roof vergeben ist, verwende für `playground_slug` einen freien Namen. Daraus leitet Roof auch die lokale Adresse ab.
 
@@ -31,18 +31,31 @@ roof run backend -- php bin/console sillbeam:architecture --locale=en
 
 Der letzte Befehl meldet **einen erwarteten Fehler** und endet mit Exitcode `1`. Die Diagnose **Undeclared module access** zeigt `Billing → Orders` und verweist auf [InvoiceController.php](src/Module/Billing/Controller/InvoiceController.php), wo Billing ein `Order`-Objekt erzeugt.
 
-## In VS Code prüfen und korrigieren
+### CLI-Diagnose mit lokalem PHP
 
-1. Installiere [Sillbeam for VS Code](https://marketplace.visualstudio.com/items?itemName=WebSign-Dev.sillbeam-for-vs-code) (Version 0.1.0, VS Code ab 1.144 innerhalb der 1.x-Reihe). Für diesen lokalen IDE-Ablauf muss PHP ab 8.4.1 mit den Erweiterungen Iconv, JSON, Tokenizer und XML auch für den Extension Host verfügbar sein. Prüfe `php -v` und setze bei Bedarf `sillbeam.phpExecutable` auf den Pfad zur PHP-Datei. Der Extension Host verwendet das vom Roof-Backend installierte `vendor/` im selben Checkout.
+Für den Ablauf aus dem CLI-Video brauchst du PHP ab 8.4.1 mit Iconv, JSON, Tokenizer und XML sowie Composer mit Runtime API ab 2.2. Führe die Befehle im Checkout aus.
+
+```sh
+composer install --no-interaction
+php bin/console sillbeam:architecture --locale=en
+```
+
+Wiederhole den zweiten Befehl nach der folgenden Korrektur. Er meldet **Architecture valid** und endet mit Exitcode `0`.
+
+## Modulabhängigkeit korrigieren
+
+Öffne [src/Module/Billing/BillingModule.php](src/Module/Billing/BillingModule.php). Der Import von `OrdersModule` ist für die Übung vorbereitet. Ersetze die Attributzeile und speichere.
+
+```diff
+-#[SillbeamModule]
++#[SillbeamModule(dependencies: [OrdersModule::class])]
+```
+
+## In VS Code prüfen
+
+1. Installiere [Sillbeam for VS Code](https://marketplace.visualstudio.com/items?itemName=WebSign-Dev.sillbeam-for-vs-code) (Version 0.1.0, VS Code ab 1.144 innerhalb der 1.x-Reihe). Für diesen lokalen IDE-Ablauf muss PHP ab 8.4.1 mit den Erweiterungen Iconv, JSON, Tokenizer und XML auch für den Extension Host verfügbar sein. Prüfe `php -v` und setze bei Bedarf `sillbeam.phpExecutable` auf den Pfad zur PHP-Datei. Der Extension Host verwendet den bei der Composer-Installation erzeugten Ordner `vendor/` im selben Checkout.
 2. Öffne den Projektordner und bestätige das Vertrauen für diesen Workspace. Öffne **Sillbeam** in der Aktivitätsleiste und wähle **Run Check**. Falls die Schaltfläche außerhalb des sichtbaren Bereichs liegt, verwende **Sillbeam: Run Check** in der Befehlspalette.
-3. Öffne [src/Module/Billing/BillingModule.php](src/Module/Billing/BillingModule.php). Der Import von `OrdersModule` ist für die Übung vorbereitet. Ersetze die Attributzeile wie folgt und speichere.
-
-   ```diff
-   -#[SillbeamModule]
-   +#[SillbeamModule(dependencies: [OrdersModule::class])]
-   ```
-
-4. Wähle erneut **Run Check**. In der englischen Oberfläche erscheinen **Architecture valid** und **0 Findings**. Mit den Standardeinstellungen startet die Erweiterung beim Speichern auch selbst einen Check.
+3. Speichere die oben gezeigte Modulabhängigkeit und wähle erneut **Run Check**. In der englischen Oberfläche erscheinen **Architecture valid** und **0 Findings**. Mit den Standardeinstellungen startet die Erweiterung beim Speichern auch selbst einen Check.
 
 ## In PhpStorm prüfen und korrigieren
 
@@ -62,6 +75,6 @@ Für einen neuen Durchlauf ändere die Attributzeile zurück zu `#[SillbeamModul
 
 - [Sillbeam Core 0.4.0 und Core Data Live v1](https://github.com/WebSign-Dev/sillbeam-core/releases/tag/v0.4.0)
 - [Sillbeam for VS Code](https://github.com/WebSign-Dev/sillbeam-vscode)
-- [Roof-CLI](https://github.com/WebSign-Dev/roof-cli)
+- [Roof-CLI · privates Repository](https://github.com/WebSign-Dev/roof-cli)
 
 Das Beispiel wurde unter Linux im Roof-Backend mit PHP 8.4 sowie lokal mit der Core CLI, VS Code 1.148.0 und PhpStorm 2026.3.0.1 geprüft. Die PhpStorm-Aufnahme nutzt das installierte Sillbeam-Plugin 0.1.1.
