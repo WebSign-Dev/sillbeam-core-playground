@@ -10,9 +10,14 @@ In dieser Symfony-App verwendet **Billing** die Bestelldaten aus **Orders**. Im 
 
 Das Projekt verwendet **Sillbeam Core 0.4.0**, **Symfony FrameworkBundle 8.1** und **PHP ab 8.4.1**. Für den lokalen Stack brauchst du [Roof 0.1.0](https://github.com/WebSign-Dev/roof-cli) mit funktionierendem Docker und Docker Compose. Composer und PHP stehen im Roof-Backend bereit. Die App benötigt keine Datenbank.
 
-Führe die folgenden Befehle im Projektverzeichnis eines frischen Checkouts aus.
+Initialisiere das Roof-Profil einmal pro Checkout im Projektverzeichnis. Falls der Name bereits in Roof vergeben ist, verwende für `playground_slug` einen freien Namen. Daraus leitet Roof auch die lokale Adresse ab.
 
 ```sh
+playground_slug=sillbeam-core-playground
+roof init --force --project 'Sillbeam Core Playground' \
+  --slug "$playground_slug" --host "$playground_slug" \
+  --backend custom --backend-dir . --backend-webroot public \
+  --frontend none --database none --php 8.4 --disable mailpit
 roof doctor
 roof up
 roof run backend -- composer install --no-interaction
@@ -42,7 +47,7 @@ Wiederhole den Architekturcheck im Roof-Backend. Er endet jetzt mit Exitcode `0`
 {"orderNumber":"ORD-1042","totalCents":4900,"currency":"EUR"}
 ```
 
-Für einen neuen Durchlauf ändere die Attributzeile zurück zu `#[SillbeamModule]`. Den lokalen Stack stoppst du mit `roof down`. Stoppe ihn auch, bevor du auf demselben Rechner zu einem anderen Checkout mit demselben Roof-Profil wechselst.
+Für einen neuen Durchlauf ändere die Attributzeile zurück zu `#[SillbeamModule]`. Den lokalen Stack stoppst du mit `roof down`.
 
 ## Referenz
 
