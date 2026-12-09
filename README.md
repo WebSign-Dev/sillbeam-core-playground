@@ -2,15 +2,7 @@
 
 In dieser Symfony-App verwendet **Billing** die Bestelldaten aus **Orders**. Im Ausgangszustand fehlt die Abhängigkeit im Billing-Moduldeskriptor. Sillbeam Core meldet den Fundort und schlägt eine Korrektur vor. Nach der Änderung stellt Symfony unter `GET /invoice` eine Beispielrechnung bereit.
 
-## Demos
-
-[![VS Code zeigt die fehlende Modulabhängigkeit](docs/media/diagnosis-preview.png)](docs/media/sillbeam-ide-demo.mp4)
-
-Alle drei Videos zeigen dieselbe Moduldiagnose und die Korrektur in `BillingModule.php`. Die MP4-Dateien sind stumm.
-
-- [Sillbeam Core CLI](docs/media/sillbeam-cli-demo.mp4) · 18,63 Sekunden
-- [VS Code](docs/media/sillbeam-ide-demo.mp4) · 19,63 Sekunden
-- [PhpStorm](docs/media/sillbeam-phpstorm-demo.mp4) · 19,03 Sekunden
+[Zu den drei Demos](#demos)
 
 ## Schnellstart
 
@@ -70,6 +62,22 @@ Wiederhole den Architekturcheck im Roof-Backend. Er endet jetzt mit Exitcode `0`
 ```
 
 Für einen neuen Durchlauf ändere die Attributzeile zurück zu `#[SillbeamModule]`. Den lokalen Stack stoppst du mit `roof down`.
+
+## Demos
+
+Alle drei Demos zeigen den Befund **Undeclared module access**, die Korrektur in `BillingModule.php` und die anschließende Prüfung ohne Befunde.
+
+### [Sillbeam Core CLI](https://github.com/WebSign-Dev/sillbeam-core)
+
+![Sillbeam Core meldet im Terminal die fehlende Abhängigkeit von Billing zu Orders. Nach der Änderung in Nano bestätigt ein zweiter Check die gültige Architektur.](docs/media/sillbeam-cli-demo.gif)
+
+### [VS Code](https://github.com/WebSign-Dev/sillbeam-vscode)
+
+![Die Sillbeam-Erweiterung in VS Code zeigt den Billing-Befund und nach der Korrektur im Editor null Befunde.](docs/media/sillbeam-ide-demo.gif)
+
+### [PhpStorm](https://github.com/WebSign-Dev/sillbeam-phpstorm)
+
+![Das Sillbeam-Toolfenster in PhpStorm zeigt den Billing-Befund, den Lösungsvorschlag und nach der Korrektur null Befunde.](docs/media/sillbeam-phpstorm-demo.gif)
 
 ## Referenz
 

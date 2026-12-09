@@ -9,3 +9,6 @@ node_modules/
 /var/
 /.env.local
 /config/reference.php
+/docs/media/sillbeam-cli-demo.mp4
+/docs/media/sillbeam-ide-demo.mp4
+/docs/media/sillbeam-phpstorm-demo.mp4
