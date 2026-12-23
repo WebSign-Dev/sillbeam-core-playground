@@ -23,6 +23,8 @@ The last command reports one expected finding and exits with status `1`. **Undec
 
 After [declaring the dependency](#declare-the-module-dependency), run the check again. It reports **Architecture valid** and exits with status `0`. To run the HTTP example, see [Optional Roof setup](#optional-roof-setup).
 
+The local CLI, `/invoice` example, and browser demo run without setting `APP_SECRET`. For a deployed application based on this example, supply a unique, randomly generated `APP_SECRET` through the runtime environment before using Symfony features such as signed URLs. Symfony also requires it when running `lint:container --resolve-env-vars`.
+
 ## Declare the module dependency
 
 Open [BillingModule.php](src/Module/Billing/BillingModule.php). The file already imports `OrdersModule`. Update the attribute and save the file.
