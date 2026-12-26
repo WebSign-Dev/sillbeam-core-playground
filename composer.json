@@ -6,7 +6,7 @@
     "require": {
         "php": ">=8.4.1 <9",
         "symfony/framework-bundle": "8.1.*",
-        "websign-dev/sillbeam-core": "0.4.0"
+        "websign-dev/sillbeam-core": "0.4.1"
     },
     "autoload": {
         "psr-4": {

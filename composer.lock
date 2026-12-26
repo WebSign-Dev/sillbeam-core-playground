@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ae38bd9cd05492c82458b62e33128bb7",
+    "content-hash": "b115bd4d755fc39b5640e94dbc94f5af",
     "packages": [
         {
             "name": "nikic/php-parser",
@@ -2539,16 +2539,16 @@
         },
         {
             "name": "websign-dev/sillbeam-core",
-            "version": "v0.4.0",
+            "version": "v0.4.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/WebSign-Dev/sillbeam-core.git",
-                "reference": "d6682ed0d5b867ea923eef14320d2a3bf6bc26fa"
+                "reference": "96aeeeecbdddbc25a2a3657ff1f72dcbe77c662e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/WebSign-Dev/sillbeam-core/zipball/d6682ed0d5b867ea923eef14320d2a3bf6bc26fa",
-                "reference": "d6682ed0d5b867ea923eef14320d2a3bf6bc26fa",
+                "url": "https://api.github.com/repos/WebSign-Dev/sillbeam-core/zipball/96aeeeecbdddbc25a2a3657ff1f72dcbe77c662e",
+                "reference": "96aeeeecbdddbc25a2a3657ff1f72dcbe77c662e",
                 "shasum": ""
             },
             "require": {
@@ -2564,13 +2564,16 @@
                 "symfony/routing": "^7.4 || ^8.0",
                 "symfony/yaml": "^7.4 || ^8.0"
             },
+            "conflict": {
+                "symfony/event-dispatcher-contracts": ">=2.5.0 <2.5.3 || >=3.0 <3.5"
+            },
             "require-dev": {
                 "deptrac/deptrac": "^2.0",
                 "doctrine/doctrine-bundle": "^3.3",
                 "doctrine/orm": "^3.6",
-                "friendsofphp/php-cs-fixer": "^3.0",
+                "friendsofphp/php-cs-fixer": "^3.95.25",
                 "phpdocumentor/shim": "^3.10",
-                "phpstan/phpstan": "^2.0",
+                "phpstan/phpstan": "^2.2.13",
                 "phpunit/phpunit": "^12.0"
             },
             "suggest": {
@@ -2581,6 +2584,7 @@
                 "branch-alias": {
                     "dev-dev": "0.4.x-dev",
                     "dev-main": "0.4.x-dev",
+                    "dev-v0.4.x": "0.4.x-dev",
                     "dev-dev-v0.3.x": "0.3.x-dev",
                     "dev-dev-v0.4.x": "0.4.x-dev"
                 }
@@ -2595,7 +2599,7 @@
                 "MIT"
             ],
             "description": "Modular architecture extension for Symfony applications, organized around Modules and optional Projects.",
-            "homepage": "https://getsillbeam.websign.de/",
+            "homepage": "https://sillbeam.dev/",
             "keywords": [
                 "modular-monolith",
                 "modules",
@@ -2607,8 +2611,8 @@
                 "issues": "https://github.com/WebSign-Dev/sillbeam-core/issues",
                 "source": "https://github.com/WebSign-Dev/sillbeam-core"
             },
-            "time": "2026-12-01T11:18:53+00:00",
-            "published-time": "2026-12-01T16:51:26+00:00"
+            "time": "2026-12-26T00:05:39+00:00",
+            "published-time": "2026-12-26T00:53:17+00:00"
         }
     ],
     "packages-dev": [],

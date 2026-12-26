@@ -12,7 +12,7 @@ This small Symfony app shows how Sillbeam Core detects an undeclared module depe
 
 ## Quick start
 
-The playground uses **Sillbeam Core 0.4.0** and **Symfony FrameworkBundle 8.1**. Run the CLI demo with **PHP 8.4.1 or later** and the Iconv, JSON, Tokenizer, and XML extensions. Use Composer with runtime API 2.2 or later. Run these commands from the checkout.
+The playground uses **Sillbeam Core 0.4.1** and **Symfony FrameworkBundle 8.1**. Run the CLI demo with **PHP 8.4.1 or later** and the Iconv, JSON, Tokenizer, and XML extensions. Use Composer with runtime API 2.2 or later. Run these commands from the checkout.
 
 ```sh
 composer install --no-interaction
@@ -36,13 +36,13 @@ Open [BillingModule.php](src/Module/Billing/BillingModule.php). The file already
 
 ## Check in VS Code
 
-1. Install [Sillbeam for VS Code](https://marketplace.visualstudio.com/items?itemName=WebSign-Dev.sillbeam-for-vs-code) 0.1.0 in VS Code 1.144 or later in the 1.x series. The extension host needs access to a compatible local PHP executable with the extensions listed for the CLI and to the `vendor/` directory in this checkout. Check `php -v` and set `sillbeam.phpExecutable` if you need to specify a PHP path.
+1. Install [Sillbeam for VS Code](https://marketplace.visualstudio.com/items?itemName=WebSign-Dev.sillbeam-for-vs-code) 0.1.2 in VS Code 1.144 or later in the 1.x series. The extension host needs access to a compatible local PHP executable with the extensions listed for the CLI and to the `vendor/` directory in this checkout. Check `php -v` and set `sillbeam.phpExecutable` if you need to specify a PHP path.
 2. Open and trust the checkout. Select **Sillbeam** in the activity bar and choose **Run Check**. You can also run **Sillbeam: Run Check** from the Command Palette.
 3. Save the module dependency shown above and run the check again. Sillbeam reports **Architecture valid** and **0 Findings**. By default, saving also triggers a check.
 
 ## Check in PhpStorm
 
-Open the checkout with the Sillbeam plugin installed. Select a local PHP interpreter running PHP 8.4.1 or later, or set the PHP executable under **Settings → Sillbeam**. Open the **Sillbeam** tool window and select **Check**. The link under **Possible resolution** opens `BillingModule.php`. Save the dependency and run the check again. Sillbeam reports **Architecture valid** and **0 findings**.
+Install [Sillbeam for PhpStorm 0.1.2](https://github.com/WebSign-Dev/sillbeam-phpstorm/releases/tag/v0.1.2) and open the checkout. Select a local PHP interpreter running PHP 8.4.1 or later, or set the PHP executable under **Settings → Sillbeam**. Open the **Sillbeam** tool window and select **Check**. The link under **Possible resolution** opens `BillingModule.php`. Save the dependency and run the check again. Sillbeam reports **Architecture valid** and **0 findings**.
 
 ## Optional Roof setup
 
@@ -91,11 +91,11 @@ Each demo shows the **Undeclared module access** finding, the edit to `BillingMo
 
 ## Reference
 
-- [Sillbeam Core 0.4.0 and Core Data Live v1](https://github.com/WebSign-Dev/sillbeam-core/releases/tag/v0.4.0)
-- [Sillbeam for VS Code](https://github.com/WebSign-Dev/sillbeam-vscode)
+- [Sillbeam Core 0.4.1](https://github.com/WebSign-Dev/sillbeam-core/releases/tag/v0.4.1) and [Core Data Live v1](https://github.com/WebSign-Dev/sillbeam-core/tree/v0.4.1/docs/reference/core-data)
+- [Sillbeam for VS Code 0.1.2](https://github.com/WebSign-Dev/sillbeam-vscode/releases/tag/v0.1.2)
 - [Roof CLI private repository](https://github.com/WebSign-Dev/roof-cli)
 
-The exercise was verified on Linux with PHP 8.4 in Roof, the local Core CLI, VS Code 1.148.0, and PhpStorm 2026.3.0.1. The PhpStorm demo uses Sillbeam plugin 0.1.1.
+The original [Core 0.4.0](https://github.com/WebSign-Dev/sillbeam-core/releases/tag/v0.4.0) exercise was verified on Linux with PHP 8.4 in Roof, the local Core CLI, VS Code 1.148.0, and PhpStorm 2026.3.0.1. The PhpStorm demo uses Sillbeam plugin 0.1.1.
 
 ## License
 
